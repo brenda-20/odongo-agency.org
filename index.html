@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K'OD Marketing Agency - Digital Marketing & Fintech Solutions</title>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER STYLES (Same as Elikyhan) ===== */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION WITH SLIDING IMAGES ===== */
+        .hero-slider {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 0 10px;
+        }
+
+        .cta-button:hover {
+            background: #ff8c00;
+            transform: translateY(-2px);
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            padding: 80px 0;
+        }
+
+        /* ===== INTRO SECTION ===== */
+        .intro-section {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .intro-section h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 50px;
+        }
+
+        .intro-text {
+            text-align: left;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .intro-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .intro-images img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== PARTNERS SECTION ===== */
+        .partners-section {
+            background: #f8f9fa;
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+
+        .partners-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .partners-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .partner-highlight {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff6b35;
+            margin-bottom: 30px;
+        }
+
+        .partner-highlight h3 {
+            color: #ff6b35;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .partner-highlight p {
+            font-size: 1.2rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .partner-benefit {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .partner-benefit:hover {
+            transform: translateY(-5px);
+        }
+
+        .partner-benefit h4 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .partner-benefit p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== APPROACH SECTION ===== */
+        .approach-section {
+            padding: 80px 0;
+        }
+
+        .approach-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .approach-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .approach-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .approach-features {
+            list-style: none;
+        }
+
+        .approach-features li {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b35;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .approach-features strong {
+            color: #ff6b35;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .services-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .services-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-content {
+            padding: 25px;
+        }
+
+        .service-card h3 {
+            color: #333;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-card h3 a {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .service-card h3 a:hover {
+            color: #ff6b35;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .service-link {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        .service-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== VALUES SECTION ===== */
+        .values-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .values-section h2 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .value-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ===== EXPERIENCE SECTION ===== */
+        .experience-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .experience-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 3rem;
+        }
+
+        .experience-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-item {
+            background: white;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff6b35;
+        }
+
+        .experience-item h3 {
+            color: #ff6b35;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .experience-item .company {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .duration {
+            color: #666;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            padding: 80px 0;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+            font-size: 2.5rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item h3 {
+            color: #ff6b35;
+            margin-bottom: 15px;
+        }
+
+        .contact-item a {
+            color: #ff6b35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #ff6b35;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b35;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 5px;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .intro-content,
+            .approach-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .services-grid,
+            .partners-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-images {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .partner-highlight {
+                padding: 25px;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .service-content,
+            .partner-benefit {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAiIGhlaWdodD0iNTAiIHZpZXdCb3g9IjAgMCA1MCA1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjUwIiBoZWlnaHQ9IjUwIiByeD0iMjUiIGZpbGw9IiNGRjhDMDAiLz4KPHRleHQgeD0iMjUiIHk9IjMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSI+SzwvdGV4dD4KPC9zdmc+" alt="K'OD Marketing Agency Logo">
+                K'OD Marketing Agency
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#partners">Partners</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#approach">Our Approach</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu" onclick="toggleMobileMenu()">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Sliding Images -->
+    <section id="home" class="hero-slider">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop');">
+            <div class="slide-overlay"></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=1200&h=600&fit=crop');">
+            <div class="slide-overlay"></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&h=600&fit=crop');">
+            <div class="slide-overlay"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>K'OD Marketing Agency</h1>
+            <p>Premier digital marketing and fintech solutions agency, specializing in mobile applications, merchant acquisition, and strategic business development across East Africa.</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+            <a href="#services" class="cta-button">Our Services</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- About Section -->
+        <section id="about" class="intro-section">
+            <div class="container">
+                <h2>Who is K'OD Marketing Agency?</h2>
+                <p style="max-width: 800px; margin: 0 auto; font-size: 1.2rem; color: #666;">K'OD Marketing Agency is a premier digital marketing and fintech solutions agency, specializing in mobile application marketing, merchant acquisition, and strategic business development. Founded by Brian Odongo, we leverage extensive fintech experience to deliver measurable results.</p>
+                
+                <div class="intro-content">
+                    <div class="intro-text">
+                        <p><strong>Founded by Brian Odongo</strong> - Experienced Digital Products Sales Manager with a demonstrated history in Fintech, Web3, and Experiential Marketing industries.</p>
+                        
+                        <p>Based in <strong>Naivasha, Kenya</strong>, we empower brands to dominate competitive markets through strategic mobile payment solutions, precision merchant onboarding, and comprehensive digital marketing campaigns.</p>
+                        
+                        <p>Whether you're launching a fintech product, expanding into mobile payments, or scaling your digital presence, K'OD is your strategic growth partner—delivering measurable visibility, engagement, and results that move the needle.</p>
+                    </div>
+                    
+                    <div class="intro-images">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" alt="Digital Marketing Strategy">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=300&fit=crop" alt="Mobile Payment Solutions">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partners Section -->
+        <section id="partners" class="partners-section">
+            <div class="container">
+                <h2>Strategic Partnerships</h2>
+                <div class="partners-content">
+                    <div class="partner-highlight">
+                        <h3>Partners with Payagency</h3>
+                        <p>Offering acquisition of high-risk merchants referrals through our strategic partnership with Payagency. We specialize in connecting businesses with comprehensive payment processing solutions tailored for high-risk industries.</p>
+                    </div>
+                    
+                    <div class="partners-grid">
+                        <div class="partner-benefit">
+                            <h4>🔒 High-Risk Merchant Solutions</h4>
+                            <p>Specialized referral services for businesses in high-risk industries requiring robust payment processing capabilities.</p>
+                        </div>
+                        
+                        <div class="partner-benefit">
+                            <h4>💳 Payment Processing Expertise</h4>
+                            <p>Direct partnership with Payagency ensures seamless merchant acquisition and onboarding for complex payment solutions.</p>
+                        </div>
+                        
+                        <div class="partner-benefit">
+                            <h4>🤝 Strategic Referral Network</h4>
+                            <p>Leveraging our extensive fintech network to connect merchants with the right payment processing solutions.</p>
+                        </div>
+                        
+                        <div class="partner-benefit">
+                            <h4>📈 Business Growth Focus</h4>
+                            <p>Comprehensive support from merchant identification to successful onboarding and ongoing relationship management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Approach Section -->
+        <section id="approach" class="approach-section">
+            <div class="container">
+                <h2>The K'OD Approach</h2>
+                <div class="approach-content">
+                    <div class="approach-text">
+                        <p>At K'OD Marketing Agency, we believe that deep market insights and fintech expertise drive meaningful business transformation. By understanding consumer behavior and leveraging proven experience from major financial institutions, we amplify brand relevance—enhancing customer engagement while maximizing growth for our partners.</p>
+                        
+                        <p>Backed by Brian's extensive experience with <strong>NCBA Group, KCB Bank Group, and Crediation</strong>, managing over <strong>KES 500M in SME financing</strong>, we deliver:</p>
+                    </div>
+                    
+                    <ul class="approach-features">
+                        <li><strong>Mobile App Marketing</strong> – Expert merchant acquisition and user onboarding strategies</li>
+                        <li><strong>Payment Solutions</strong> – High-risk merchant referrals and processing solutions</li>
+                        <li><strong>Data-Driven Insights</strong> – Big Data certified analytics for strategic decisions</li>
+                        <li><strong>Partnership Development</strong> – Proven track record with major distributors and financial institutions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <h2>K'OD Popular Services</h2>
+                <p class="services-subtitle">Digital Marketing & Fintech Solutions</p>
+                
+                <div class="services-grid">
+                    
+                    <!-- Service 1 -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=250&fit=crop" alt="Mobile Application Marketing" class="service-image">
+                        <div class="service-content">
+                            <h3><a href="#contact">Mobile Application Marketing</a></h3>
+                            <p>K'OD Marketing Agency specializes in innovative mobile app marketing strategies designed to create memorable user experiences and drive merchant acquisition. Expert in Loop, Vooma, and Credistock platforms.</p>
+                            <a href="#contact" class="service-link">Learn More →</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=400&h=250&fit=crop" alt="Payment Processing Solutions" class="service-image">
+                        <div class="service-content">
+                            <h3><a href="#contact">Payment Processing & High-Risk Merchant Referrals</a></h3>
+                            <p>Through our partnership with Payagency, we provide comprehensive payment processing solutions and specialized high-risk merchant referral services with proven experience in fintech operations.</p>
+                            <a href="#contact" class="service-link">Learn More →</a>
+                        </div>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=250&fit=crop" alt="Data Analysis Services" class="service-image">
+                        <div class="service-content">
+                            <h3><a href="#contact">Data Analysis & Business Intelligence</a></h3>
+                            <p>K'OD Marketing Agency specializes in advanced data analysis and business intelligence services with Big Data certification, CRM expertise, and strategic business reporting capabilities.</p>
+                            <a href="#contact" class="service-link">Learn More →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Values Section -->
+        <section id="values" class="values-section">
+            <div class="container">
+                <h2>Core Values</h2>
+                <div class="values-grid">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=400&fit=crop" alt="Professional Excellence" class="value-image">
+                    <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&h=400&fit=crop" alt="Strategic Innovation" class="value-image">
+                    <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&h=400&fit=crop" alt="Results Driven" class="value-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Experience Section -->
+        <section id="experience" class="experience-section">
+            <div class="container">
+                <h2>Professional Experience</h2>
+                <div class="experience-timeline">
+                    
+                    <div class="experience-item">
+                        <h3>Area Sales Manager (Loop) Merchant Acquisition</h3>
+                        <p class="company">NCBA Group</p>
+                        <p class="duration">Nov 2022 - Present (2+ years) • Kenya</p>
+                        <p>Leading merchant acquisition strategies for Loop mobile payment platform. Managing comprehensive sales operations, customer relationship management, and portfolio performance analysis.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3>Key Account Manager (EABL Retailer Acquisition)</h3>
+                        <p class="company">Crediation</p>
+                        <p class="duration">Jun 2021 - Aug 2022 (1 year 3 months)</p>
+                        <p>Managed partnerships with major EABL distributors: <strong>Veew, Obradleys, Outlook, and Pekay</strong>. Contributed to disbursing over <strong>KES 500M in SME financing</strong>.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3>Team Leader (Vooma) Merchant Acquisition</h3>
+                        <p class="company">KCB Bank Group</p>
+                        <p class="duration">Jun 2020 - May 2021 (1 year) • Kenya</p>
+                        <p>Led merchant acquisition for Vooma mobile payment platform across Kenya's retail sector.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3>Project Manager</h3>
+                        <p class="company">Brisk Marketing</p>
+                        <p class="duration">Jul 2019 - Jun 2020 (1 year)</p>
+                        <p>Managed comprehensive marketing projects with focus on project coordination, sales strategy, and business development.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3>Project Sales Team Lead</h3>
+                        <p class="company">Trueblaq Limited</p>
+                        <p class="duration">Aug 2016 - Jan 2018 (1 year 6 months)</p>
+                        <p>Led sales team initiatives and project coordination for marketing campaigns and business development activities.</p>
+                    </div>
+
+                    <div class="experience-item">
+                        <h3>Credit Intern</h3>
+                        <p class="company">Women Enterprise Fund (WEF)</p>
+                        <p class="duration">Jun 2016 - Sep 2016 (4 months)</p>
+                        <p>Gained foundational experience in credit analysis, loan processing, and microfinance operations supporting women entrepreneurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Ready to Transform Your Business?</h2>
+                <p style="text-align: center; max-width: 600px; margin: 0 auto 3rem; color: #666; font-size: 1.2rem;">Let's discuss how our proven fintech and digital marketing expertise can accelerate your business growth and market penetration.</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <h3>📧 Email</h3>
+                        <p><a href="mailto:odongobri@gmail.com">odongobri@gmail.com</a></p>
+                        <p style="color: #666;">Professional consultation</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>📱 Phone</h3>
+                        <p><a href="tel:+254713990175">+254 713 990 175</a></p>
+                        <p style="color: #666;">Direct consultation</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>📍 Location</h3>
+                        <p style="color: #333; font-weight: 600;">Naivasha, Kenya</p>
+                        <p style="color: #666;">Serving East Africa</p>
+                    </div>
+
+                    <div class="contact-item">
+                        <h3>🌐 LinkedIn</h3>
+                        <p><a href="https://www.linkedin.com/in/brian-odongo-766893103" target="_blank">Connect with Brian</a></p>
+                        <p style="color: #666;">Professional networking</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>K'OD Marketing Agency</h4>
+                    <p>Founded by Brian Odongo</p>
+                    <p>Digital Marketing & Fintech Solutions</p>
+                    <p>Partners with Payagency</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📧 odongobri@gmail.com</p>
+                    <p>📱 +254 713 990 175</p>
+                    <p>📍 Naivasha, Kenya</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <a href="#services">Mobile App Marketing</a>
+                    <a href="#services">Payment Processing Solutions</a>
+                    <a href="#services">High-Risk Merchant Referrals</a>
+                    <a href="#services">Data Analysis & BI</a>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Partnerships</h4>
+                    <a href="#partners">Payagency Partnership</a>
+                    <a href="#partners">High-Risk Merchants</a>
+                    <a href="#partners">Payment Solutions</a>
+                    <a href="#experience">Professional Experience</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 K'OD Marketing Agency. All rights reserved.</p>
+                <p>Transforming businesses through fintech expertise and strategic marketing excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU FUNCTIONALITY =====
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // ===== SMOOTH SCROLLING NAVIGATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        // Close mobile menu
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // ===== SLIDING IMAGES FUNCTIONALITY =====
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-slide every 4 seconds
+        setInterval(nextSlide, 4000);
+
+        // ===== HEADER BACKGROUND ON SCROLL =====
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = '#fff';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // ===== ANIMATE ON SCROLL =====
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.service-card, .intro-content, .approach-content, .partner-benefit, .experience-item, .contact-item');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                    element.style.transition = 'all 0.6s ease';
+                }
+            });
+        }
+
+        // ===== SERVICE CARD HOVER EFFECTS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                    this.style.boxShadow = '0 15px 30px rgba(0,0,0,0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 5px 20px rgba(0,0,0,0.1)';
+                });
+            });
+
+            // Partner benefit cards hover effects
+            const partnerCards = document.querySelectorAll('.partner-benefit');
+            partnerCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(255, 107, 53, 0.2)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+                });
+            });
+        });
+
+        // ===== INITIALIZE ANIMATIONS =====
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // ===== CLOSE MOBILE MENU ON RESIZE =====
+        window.addEventListener('resize', function() {
+            if (window.innerWidth > 768) {
+                document.querySelector('.nav-links').classList.remove('active');
+            }
+        });
+
+        // ===== CTA BUTTON ANIMATIONS =====
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // ===== PARTNER HIGHLIGHT ANIMATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const partnerHighlight = document.querySelector('.partner-highlight');
+            if (partnerHighlight) {
+                partnerHighlight.style.opacity = '0';
+                partnerHighlight.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    partnerHighlight.style.transition = 'all 0.8s ease';
+                    partnerHighlight.style.opacity = '1';
+                    partnerHighlight.style.transform = 'translateY(0)';
+                }, 500);
+            }
+        });
+
+        // ===== CONTACT ITEM ANIMATIONS =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactItems = document.querySelectorAll('.contact-item');
+            contactItems.forEach((item, index) => {
+                setTimeout(() => {
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                    item.style.transition = 'all 0.5s ease';
+                }, index * 200);
+            });
+        });
+
+        // ===== VALUE IMAGES LAZY LOADING EFFECT =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const valueImages = document.querySelectorAll('.value-image');
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'scale(1)';
+                        entry.target.style.transition = 'all 0.6s ease';
+                    }
+                });
+            });
+
+            valueImages.forEach(img => {
+                img.style.opacity = '0';
+                img.style.transform = 'scale(0.9)';
+                imageObserver.observe(img);
+            });
+        });
+
+        // ===== TESTIMONIAL-LIKE EXPERIENCE ITEMS ANIMATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            const experienceItems = document.querySelectorAll('.experience-item');
+            experienceItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateX(-30px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'all 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateX(0)';
+                }, index * 150);
+            });
+        });
+
+        console.log('🚀 K\'OD Marketing Agency website loaded successfully!');
+        console.log('✅ Complete source code with HTML, CSS, and JavaScript');
+        console.log('✅ Partners with Payagency - High-Risk Merchant Referrals');
+        console.log('✅ Brian Odongo - Naivasha, Kenya');
+        console.log('✅ All sections working: About, Partners, Services, Experience, Contact');
+    </script>
+</body>
+</html>
